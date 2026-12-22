@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { NAV_LINKS } from '../config/site';
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo />
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú" data-nav-toggle>
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="nav-principal" aria-label="Principal" data-nav>
+      <ul class="nav__list">
+        {NAV_LINKS.map((link) => (
+          <li><a class="nav__link" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary btn--sm" href="/#contacto">Hablemos <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>

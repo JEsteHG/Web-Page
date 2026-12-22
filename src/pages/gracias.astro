@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { whatsappUrl } from '../config/site';
+---
+
+<BaseLayout title="¡Gracias!" description="Recibimos tu mensaje. Te responderemos pronto." noindex>
+  <section class="simple" aria-labelledby="tgracias">
+    <div>
+      <p class="simple__code">✓ mensaje enviado</p>
+      <h1 class="simple__title" id="tgracias">¡Gracias por escribirnos!</h1>
+      <p class="simple__text">Recibimos tu mensaje y te responderemos lo antes posible. Si es urgente, escríbenos por WhatsApp.</p>
+      <div class="simple__actions">
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+        <a class="btn" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

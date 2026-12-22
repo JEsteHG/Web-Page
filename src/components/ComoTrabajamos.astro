@@ -1,0 +1,157 @@
+---
+const pasos = [
+  { name: 'descubrimiento', text: 'Escuchamos tu idea, entendemos tu negocio y definimos objetivos, alcance y prioridades.' },
+  { name: 'diseño', text: 'Arquitectura, experiencia de usuario y prototipo: validas la solución antes de escribir código.' },
+  { name: 'desarrollo', text: 'Construimos en ciclos cortos con demostraciones frecuentes para que veas avances reales.' },
+  { name: 'pruebas', text: 'Verificamos calidad, seguridad y rendimiento antes de salir a producción.' },
+  { name: 'despliegue', text: 'Publicamos tu solución en la nube y te acompañamos en el arranque.' },
+  { name: 'soporte', text: 'Mantenimiento, mejoras y evolución continua de tu producto.' },
+];
+const total = pasos.length;
+---
+
+<section class="section" id="proceso" aria-labelledby="proceso-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">cómo trabajamos</p>
+      <h2 class="section__title" id="proceso-title">Un proceso claro, de la idea a producción</h2>
+      <p class="section__lead">Cada proyecto sigue los mismos pasos. Así sabes siempre en qué punto vamos y qué sigue.</p>
+    </header>
+
+    <!--
+      Todo el contenido está en el HTML (visible sin JS y para lectores de pantalla).
+      El script solo lo revela paso a paso, como la ejecución de un script.
+    -->
+    <div class="terminal reveal" data-terminal>
+      <div class="terminal__bar">
+        <span class="terminal__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="terminal__title" aria-hidden="true">devser@proyecto: ~</span>
+        <span class="terminal__controls">
+          <button class="terminal__btn" type="button" data-terminal-skip hidden>Omitir animación</button>
+          <button class="terminal__btn" type="button" data-terminal-replay hidden>Repetir ↻</button>
+        </span>
+      </div>
+
+      <ol class="terminal__body" role="list">
+        <li class="term-line term-line--cmd term-anim" data-term-cmd>
+          <span class="prompt" aria-hidden="true">$ </span><span class="sr-only">Comando: </span><span data-term-typed>devser run --proceso</span>
+        </li>
+
+        {
+          pasos.map((p, i) => (
+            <li class="term-step term-anim">
+              <div class="term-step__head">
+                <span class="term-step__n">[{i + 1}/{total}]</span>
+                <span class="term-step__name">{p.name}</span>
+                <span class="term-step__ok"><span class="ok-text">✓ listo</span></span>
+              </div>
+              <p class="term-step__desc">{p.text}</p>
+            </li>
+          ))
+        }
+
+        <li class="term-line term-line--done term-anim">
+          <span class="hl">✓ proceso completado</span> — tu sueño, en producción.
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const terminal = document.querySelector<HTMLElement>('[data-terminal]');
+
+  if (terminal) {
+    const items = Array.from(terminal.querySelectorAll<HTMLElement>('.term-anim'));
+    const typed = terminal.querySelector<HTMLElement>('[data-term-typed]');
+    const skipBtn = terminal.querySelector<HTMLButtonElement>('[data-terminal-skip]');
+    const replayBtn = terminal.querySelector<HTMLButtonElement>('[data-terminal-replay]');
+    const command = typed?.textContent ?? '';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let timers: number[] = [];
+    let running = false;
+
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const clearTimers = () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      timers = [];
+    };
+
+    const showAll = () => {
+      clearTimers();
+      running = false;
+      terminal.classList.remove('is-animating');
+      items.forEach((el) => el.classList.add('is-shown'));
+      terminal.querySelectorAll('.term-step__ok').forEach((ok) => ok.classList.remove('is-pending'));
+      if (typed) typed.textContent = command;
+      if (skipBtn) skipBtn.hidden = true;
+      if (replayBtn) replayBtn.hidden = reduceMotion.matches;
+    };
+
+    const run = () => {
+      if (reduceMotion.matches) return showAll();
+      clearTimers();
+      running = true;
+      terminal.classList.add('is-animating');
+      items.forEach((el) => el.classList.remove('is-shown'));
+      if (skipBtn) skipBtn.hidden = false;
+      if (replayBtn) replayBtn.hidden = true;
+
+      // 1) Escribir el comando carácter a carácter
+      let t = 250;
+      const [cmdLine, ...rest] = items;
+      later(() => {
+        cmdLine.classList.add('is-shown');
+        if (typed) typed.textContent = '';
+      }, t);
+      for (let i = 1; i <= command.length; i++) {
+        t += 45;
+        later(() => {
+          if (typed) typed.textContent = command.slice(0, i);
+        }, t);
+      }
+
+      // 2) Cada paso aparece "en ejecución" y luego se marca como listo
+      t += 450;
+      rest.forEach((el) => {
+        const ok = el.querySelector('.term-step__ok');
+        later(() => {
+          ok?.classList.add('is-pending');
+          el.classList.add('is-shown');
+        }, t);
+        t += ok ? 700 : 0;
+        if (ok) later(() => ok.classList.remove('is-pending'), t);
+        t += 200;
+      });
+
+      later(showAll, t + 100);
+    };
+
+    skipBtn?.addEventListener('click', () => {
+      showAll();
+      replayBtn?.focus();
+    });
+    replayBtn?.addEventListener('click', run);
+
+    // Arranca cuando la terminal entra en pantalla (una sola vez)
+    if ('IntersectionObserver' in window && !reduceMotion.matches) {
+      terminal.classList.add('is-animating'); // oculta el contenido hasta que empiece
+      if (skipBtn) skipBtn.hidden = false;
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            if (!running) run();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(terminal);
+    } else {
+      showAll();
+    }
+
+    reduceMotion.addEventListener?.('change', () => reduceMotion.matches && showAll());
+  }
+</script>

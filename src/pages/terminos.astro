@@ -1,0 +1,115 @@
+---
+/**
+ * BORRADOR — Términos y Condiciones de uso del sitio web.
+ * Debe ser revisado por un abogado antes de publicarse.
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+
+const email = SITE.contact.email;
+
+const toc = [
+  { id: 'aceptacion', label: 'Aceptación' },
+  { id: 'empresa', label: 'Identificación de la empresa' },
+  { id: 'uso', label: 'Uso del sitio' },
+  { id: 'servicios', label: 'Información sobre servicios' },
+  { id: 'lista-espera', label: 'Lista de espera de productos' },
+  { id: 'propiedad', label: 'Propiedad intelectual' },
+  { id: 'datos', label: 'Datos personales' },
+  { id: 'responsabilidad', label: 'Limitación de responsabilidad' },
+  { id: 'enlaces', label: 'Enlaces a terceros' },
+  { id: 'modificaciones', label: 'Modificaciones' },
+  { id: 'ley', label: 'Ley aplicable' },
+  { id: 'contacto', label: 'Contacto' },
+];
+---
+
+<LegalLayout
+  title="Términos y Condiciones"
+  description={`Condiciones de uso del sitio web de ${SITE.legalName}.`}
+  updated="8 de diciembre de 2026"
+  toc={toc}
+>
+  <h2 id="aceptacion">1. Aceptación</h2>
+  <p>
+    Estos Términos y Condiciones regulan el acceso y uso del sitio web <a href={SITE.url}>{SITE.url.replace('https://', '')}</a>
+    (el “Sitio”). Al navegar por el Sitio o usar sus formularios aceptas estos Términos. Si no estás de acuerdo con
+    ellos, te pedimos no utilizar el Sitio.
+  </p>
+
+  <h2 id="empresa">2. Identificación de la empresa</h2>
+  <p>
+    El Sitio es operado por <strong>{SITE.legalName}</strong>{SITE.nit && `, identificada con NIT ${SITE.nit}`}, sociedad
+    constituida conforme a las leyes de la República de Colombia{SITE.city && `, con domicilio en ${SITE.city}`}
+    (en adelante, “DevSer”).
+  </p>
+
+  <h2 id="uso">3. Uso del sitio</h2>
+  <p>Te comprometes a usar el Sitio de forma lícita y, en particular, a no:</p>
+  <ul>
+    <li>Suministrar información falsa o de terceros sin su autorización en los formularios.</li>
+    <li>Intentar acceder sin autorización a sistemas, servidores o datos de DevSer o de terceros.</li>
+    <li>Introducir código malicioso, enviar comunicaciones masivas no solicitadas o afectar el funcionamiento del Sitio.</li>
+    <li>Usar el contenido del Sitio con fines ilícitos o contrarios a estos Términos.</li>
+  </ul>
+
+  <h2 id="servicios">4. Información sobre servicios</h2>
+  <p>
+    La información sobre servicios publicada en el Sitio es de carácter informativo y no constituye una oferta
+    vinculante. Las condiciones, alcances, plazos y precios de cada proyecto se acuerdan en una propuesta o
+    contrato específico suscrito entre DevSer y el cliente, que prevalecerá sobre lo indicado en el Sitio.
+  </p>
+
+  <h2 id="lista-espera">5. Lista de espera de productos</h2>
+  <p>
+    Los productos identificados como “Próximamente” se encuentran en desarrollo. Inscribirte en la lista de espera es
+    gratuito y no genera obligación de compra para ti, ni compromiso de DevSer sobre fechas de lanzamiento,
+    funcionalidades, precios o disponibilidad, que podrán cambiar. Te informaremos por correo electrónico sobre las
+    novedades del producto de tu interés, y podrás darte de baja en cualquier momento.
+  </p>
+
+  <h2 id="propiedad">6. Propiedad intelectual</h2>
+  <p>
+    La marca DevSer, los nombres de productos, logotipos, textos, diseños, gráficos y código del Sitio son de
+    propiedad de DevSer o se usan con autorización, y están protegidos por las normas de propiedad intelectual
+    vigentes. No se concede ninguna licencia sobre ellos por el solo uso del Sitio; queda prohibida su reproducción,
+    distribución o modificación sin autorización previa y escrita de DevSer.
+  </p>
+
+  <h2 id="datos">7. Datos personales</h2>
+  <p>
+    El tratamiento de los datos personales que suministres a través del Sitio se rige por nuestra
+    <a href="/politica-datos">Política de Tratamiento de Datos Personales</a>, conforme a la Ley 1581 de 2012.
+  </p>
+
+  <h2 id="responsabilidad">8. Limitación de responsabilidad</h2>
+  <p>
+    DevSer procura que el Sitio esté disponible y que su información sea precisa y actualizada, pero no garantiza la
+    ausencia de interrupciones o errores. En la medida permitida por la ley, DevSer no será responsable por daños
+    derivados del uso del Sitio o de la imposibilidad de usarlo, ni por decisiones tomadas con base en información
+    general publicada en él.
+  </p>
+
+  <h2 id="enlaces">9. Enlaces a terceros</h2>
+  <p>
+    El Sitio puede contener enlaces a servicios de terceros (por ejemplo, WhatsApp). DevSer no controla dichos
+    servicios ni es responsable de su contenido o de sus políticas de privacidad, que te recomendamos revisar.
+  </p>
+
+  <h2 id="modificaciones">10. Modificaciones</h2>
+  <p>
+    DevSer puede modificar estos Términos en cualquier momento. Los cambios rigen desde su publicación en el Sitio,
+    con la fecha de última actualización indicada al inicio de este documento.
+  </p>
+
+  <h2 id="ley">11. Ley aplicable y jurisdicción</h2>
+  <p>
+    Estos Términos se rigen por las leyes de la República de Colombia. Cualquier controversia se someterá a los jueces
+    competentes de Colombia, sin perjuicio de los derechos que te reconozcan las normas de protección al consumidor.
+  </p>
+
+  <h2 id="contacto">12. Contacto</h2>
+  <p>
+    Para cualquier inquietud sobre estos Términos escríbenos a <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+</LegalLayout>

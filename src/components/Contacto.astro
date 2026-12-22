@@ -1,0 +1,211 @@
+---
+import { SITE, whatsappUrl } from '../config/site';
+---
+
+<section class="section" id="contacto" aria-labelledby="contacto-title">
+  <div class="container contact">
+    <div class="reveal">
+      <p class="eyebrow">contacto</p>
+      <h2 class="section__title" id="contacto-title">Hablemos de tu proyecto</h2>
+      <p class="section__lead">Cuéntanos qué tienes en mente. Te respondemos con una propuesta inicial, sin compromiso.</p>
+
+      <ul class="contact__channels" role="list">
+        <li>
+          <a class="channel" href={whatsappUrl()} target="_blank" rel="noopener">
+            <span class="channel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7l-4.1 1.1 1.1-3.9A8 8 0 1 1 20 11.5z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z"></path></svg>
+            </span>
+            <span>
+              <span class="channel__label">WhatsApp</span>
+              <span class="channel__value">{SITE.contact.whatsappDisplay}</span>
+            </span>
+            <span class="channel__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={`mailto:${SITE.contact.email}`}>
+            <span class="channel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg>
+            </span>
+            <span>
+              <span class="channel__label">Correo</span>
+              <span class="channel__value">{SITE.contact.email}</span>
+            </span>
+            <span class="channel__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal" id="form-contacto" style="--reveal-delay:120ms">
+      <h3 class="form-card__title">Escríbenos</h3>
+      <p class="form-card__text">Todos los campos son obligatorios salvo que se indique lo contrario.</p>
+
+      <form class="form" novalidate data-contacto>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label class="field__label" for="c-nombre">Nombre completo</label>
+            <input class="field__input" id="c-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" />
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-empresa">Empresa <span class="opt">(opcional)</span></label>
+            <input class="field__input" id="c-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" />
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label class="field__label" for="c-correo">Correo electrónico</label>
+            <input class="field__input" id="c-correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="150" placeholder="tu@correo.com" />
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-telefono">Teléfono <span class="opt">(opcional)</span></label>
+            <input class="field__input" id="c-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+\(\)\s\-]{7,20}" />
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="c-servicio">¿Qué necesitas?</label>
+          <select class="field__input" id="c-servicio" name="servicio" required>
+            <option value="" selected disabled>Selecciona un servicio</option>
+            <option>Software a la medida</option>
+            <option>Integración de APIs</option>
+            <option>Página web</option>
+            <option>Automatización</option>
+            <option>Otro / aún no lo sé</option>
+          </select>
+          <p class="field__error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="c-mensaje">Cuéntanos tu idea</label>
+          <textarea class="field__input" id="c-mensaje" name="mensaje" required minlength="10" maxlength="2000" placeholder="¿Qué quieres lograr? ¿Para cuándo lo necesitas?"></textarea>
+          <p class="field__error" aria-live="polite"></p>
+        </div>
+
+        <div class="hp" data-honeypot aria-hidden="true">
+          <label for="c-website">No llenar este campo</label>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="autorizacion" value="si" required />
+          <span>
+            Autorizo el tratamiento de mis datos personales conforme a la{' '}
+            <a class="link" href="/politica-datos" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>{' '}
+            y acepto los <a class="link" href="/terminos" target="_blank" rel="noopener">Términos y Condiciones</a>.
+          </span>
+        </label>
+        <p class="field__error" data-error-for="autorizacion" aria-live="polite"></p>
+
+        <p class="form__status" role="alert" data-status></p>
+
+        <button class="btn btn--primary btn--block" type="submit">Enviar mensaje <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+
+      <!-- Fase 1: sin API, el mensaje se envía desde el correo del visitante -->
+      <div class="form-success" hidden tabindex="-1" data-success>
+        <span class="form-success__icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"></path><path d="M4.5 6.5L12 12l7.5-5.5"></path></svg>
+        </span>
+        <p class="form-success__title">Tu mensaje está listo</p>
+        <p class="form-success__text">
+          Abrimos tu aplicación de correo con el mensaje prellenado; solo tienes que pulsar <strong>Enviar</strong>.
+          ¿No se abrió? Escríbenos por WhatsApp o a <a class="link" href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+        </p>
+        <div class="hero__actions" style="margin-top:var(--sp-2)">
+          <a class="btn btn--primary btn--sm" href={whatsappUrl()} target="_blank" rel="noopener" data-whatsapp-fallback>Enviar por WhatsApp</a>
+          <button class="btn btn--sm" type="button" data-reset>Editar mensaje</button>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="form__note">
+          Sin JavaScript puedes escribirnos directamente a <a class="link" href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { SITE, whatsappUrl } from '../config/site';
+  import { enableLiveValidation, isBot, postJson, setSubmitting, validateForm, wait } from '../scripts/forms';
+
+  const card = document.getElementById('form-contacto');
+  const form = card?.querySelector<HTMLFormElement>('[data-contacto]');
+  const success = card?.querySelector<HTMLElement>('[data-success]');
+  const status = card?.querySelector<HTMLElement>('[data-status]');
+  const waFallback = card?.querySelector<HTMLAnchorElement>('[data-whatsapp-fallback]');
+
+  if (card && form && success && status) {
+    enableLiveValidation(form);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      if (!validateForm(form)) return;
+
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const payload = {
+        nombre: get('nombre'),
+        empresa: get('empresa'),
+        correo: get('correo').toLowerCase(),
+        telefono: get('telefono'),
+        servicio: get('servicio'),
+        mensaje: get('mensaje'),
+        autorizacionDatos: true,
+        fechaAutorizacion: new Date().toISOString(),
+        origen: 'web',
+      };
+
+      if (isBot(form)) {
+        await wait(500);
+        window.location.assign('/gracias');
+        return;
+      }
+
+      // Fase 4: con API configurada, se envía y se redirige a /gracias
+      if (SITE.api.contacto) {
+        setSubmitting(form, true);
+        try {
+          await postJson(SITE.api.contacto, payload);
+          window.location.assign('/gracias');
+        } catch {
+          status.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.';
+        } finally {
+          setSubmitting(form, false);
+        }
+        return;
+      }
+
+      // Fase 1: abre el cliente de correo con el mensaje prellenado
+      const datos = [
+        `Nombre: ${payload.nombre}`,
+        payload.empresa ? `Empresa: ${payload.empresa}` : null,
+        `Correo: ${payload.correo}`,
+        payload.telefono ? `Teléfono: ${payload.telefono}` : null,
+        `Servicio: ${payload.servicio}`,
+      ].filter(Boolean);
+      const body = `${datos.join('\n')}\n\n${payload.mensaje}`;
+      const subject = `Contacto web · ${payload.servicio} · ${payload.nombre}`;
+
+      if (waFallback) {
+        waFallback.href = whatsappUrl(`Hola DevSer, soy ${payload.nombre}.\n\n${payload.mensaje}`);
+      }
+      window.location.href = `mailto:${SITE.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+
+    card.querySelector('[data-reset]')?.addEventListener('click', () => {
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  }
+</script>

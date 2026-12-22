@@ -1,0 +1,173 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  productos: { id: string; name: string }[];
+}
+const { productos } = Astro.props;
+---
+
+<div class="form-card reveal" id="lista-espera" style="--reveal-delay:160ms">
+  <h3 class="form-card__title">Lista de espera</h3>
+  <p class="form-card__text">Te avisaremos por correo cuando el producto esté disponible.</p>
+
+  <form class="form" novalidate data-lista-espera>
+    <fieldset class="segmented">
+      <legend>Tipo de persona</legend>
+      <label class="segmented__opt">
+        <input type="radio" name="tipoPersona" value="natural" checked />
+        <span>Natural</span>
+      </label>
+      <label class="segmented__opt">
+        <input type="radio" name="tipoPersona" value="juridica" />
+        <span>Jurídica</span>
+      </label>
+    </fieldset>
+
+    <div class="form__row form__row--2" data-persona="natural">
+      <div class="field">
+        <label class="field__label" for="le-nombres">Nombres</label>
+        <input class="field__input" id="le-nombres" name="nombres" type="text" autocomplete="given-name" required maxlength="80" />
+        <p class="field__error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="le-apellidos">Apellidos</label>
+        <input class="field__input" id="le-apellidos" name="apellidos" type="text" autocomplete="family-name" required maxlength="80" />
+        <p class="field__error" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="field" data-persona="juridica" hidden>
+      <label class="field__label" for="le-razon">Razón social</label>
+      <input class="field__input" id="le-razon" name="razonSocial" type="text" autocomplete="organization" required maxlength="150" disabled />
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="le-correo">Correo electrónico</label>
+      <input class="field__input" id="le-correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="150" placeholder="tu@correo.com" />
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="le-producto">Producto de interés</label>
+      <select class="field__input" id="le-producto" name="producto" required>
+        <option value="" selected disabled>Selecciona una opción</option>
+        {productos.map((p) => <option value={p.id}>{p.name}</option>)}
+        <option value="todos">Todos</option>
+      </select>
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+
+    <!-- Campo trampa anti-spam: invisible para personas -->
+    <div class="hp" data-honeypot aria-hidden="true">
+      <label for="le-website">No llenar este campo</label>
+      <input id="le-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="autorizacion" value="si" required />
+      <span>
+        Autorizo a {SITE.legalName} para tratar mis datos personales conforme a la{' '}
+        <a class="link" href="/politica-datos" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>,
+        con el fin de informarme sobre sus productos.
+      </span>
+    </label>
+    <p class="field__error" data-error-for="autorizacion" aria-live="polite"></p>
+
+    <p class="form__status" role="alert" data-status></p>
+
+    <button class="btn btn--primary btn--block" type="submit">Unirme a la lista <span class="arrow" aria-hidden="true">→</span></button>
+  </form>
+
+  <div class="form-success" hidden tabindex="-1" data-success>
+    <span class="form-success__icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </span>
+    <p class="form-success__title">¡Ya estás en la lista!</p>
+    <p class="form-success__text">Gracias por tu interés. Te escribiremos en cuanto haya novedades.</p>
+    <button class="btn btn--sm" type="button" data-reset>Registrar otro correo</button>
+  </div>
+
+  <noscript>
+    <p class="form__note">
+      Para unirte a la lista de espera escríbenos a <a class="link" href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  import { SITE } from '../config/site';
+  import { enableLiveValidation, isBot, postJson, setError, setSubmitting, validateForm, wait } from '../scripts/forms';
+
+  const card = document.getElementById('lista-espera');
+  const form = card?.querySelector<HTMLFormElement>('[data-lista-espera]');
+  const success = card?.querySelector<HTMLElement>('[data-success]');
+  const status = card?.querySelector<HTMLElement>('[data-status]');
+
+  if (card && form && success && status) {
+    enableLiveValidation(form);
+
+    // Natural ↔ Jurídica: muestra un grupo de campos y deshabilita el otro
+    const applyPersona = () => {
+      const tipo = (form.elements.namedItem('tipoPersona') as RadioNodeList).value;
+      form.querySelectorAll<HTMLElement>('[data-persona]').forEach((group) => {
+        const active = group.dataset.persona === tipo;
+        group.hidden = !active;
+        group.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+          input.disabled = !active;
+          if (!active) setError(input, '');
+        });
+      });
+    };
+    form.querySelectorAll('input[name="tipoPersona"]').forEach((r) => r.addEventListener('change', applyPersona));
+    applyPersona();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      if (!validateForm(form)) return;
+
+      const data = new FormData(form);
+      const tipoPersona = String(data.get('tipoPersona'));
+      const payload = {
+        tipoPersona,
+        ...(tipoPersona === 'natural'
+          ? { nombres: String(data.get('nombres')).trim(), apellidos: String(data.get('apellidos')).trim() }
+          : { razonSocial: String(data.get('razonSocial')).trim() }),
+        correo: String(data.get('correo')).trim().toLowerCase(),
+        producto: String(data.get('producto')),
+        autorizacionDatos: true,
+        fechaAutorizacion: new Date().toISOString(),
+        origen: 'web',
+      };
+
+      setSubmitting(form, true);
+      try {
+        if (isBot(form)) {
+          await wait(500); // se descarta en silencio
+        } else if (SITE.api.listaEspera) {
+          await postJson(SITE.api.listaEspera, payload);
+        } else {
+          // Fase 1 (modo visual): aún no hay API; los datos NO se guardan.
+          await wait(600);
+        }
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        status.textContent = 'No pudimos registrar tus datos. Inténtalo de nuevo en unos minutos.';
+      } finally {
+        setSubmitting(form, false);
+      }
+    });
+
+    card.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      applyPersona();
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('input:not([type=radio]):not(:disabled)')?.focus();
+    });
+  }
+</script>

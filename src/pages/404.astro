@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o fue movida." noindex>
+  <section class="simple" aria-labelledby="t404">
+    <div>
+      <p class="simple__code">$ devser open {'<ruta>'} → error 404</p>
+      <h1 class="simple__title" id="t404">Esta página no existe</h1>
+      <p class="simple__text">Puede que el enlace esté roto o que la página se haya movido. Volvamos a un lugar conocido.</p>
+      <div class="simple__actions">
+        <a class="btn btn--primary" href="/">Ir al inicio <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="/#contacto">Contactar</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

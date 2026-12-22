@@ -1,0 +1,188 @@
+---
+/**
+ * BORRADOR — Política de Tratamiento de Datos Personales.
+ * Basada en la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).
+ * Debe ser revisada por un abogado antes de publicarse. El NIT y el domicilio se toman de src/config/site.ts.
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+
+const nit = SITE.nit || '[NIT por completar]';
+const domicilio = SITE.city || '[ciudad por completar]';
+const email = SITE.contact.email;
+
+const toc = [
+  { id: 'responsable', label: 'Responsable del tratamiento' },
+  { id: 'marco', label: 'Marco legal y definiciones' },
+  { id: 'datos', label: 'Datos que recolectamos' },
+  { id: 'finalidades', label: 'Finalidades del tratamiento' },
+  { id: 'autorizacion', label: 'Autorización' },
+  { id: 'sensibles', label: 'Datos sensibles y de menores' },
+  { id: 'derechos', label: 'Derechos de los titulares' },
+  { id: 'procedimiento', label: 'Consultas y reclamos' },
+  { id: 'transferencia', label: 'Encargados y transferencias' },
+  { id: 'seguridad', label: 'Seguridad de la información' },
+  { id: 'cookies', label: 'Cookies y analítica' },
+  { id: 'vigencia', label: 'Vigencia' },
+];
+---
+
+<LegalLayout
+  title="Política de Tratamiento de Datos Personales"
+  description={`Cómo ${SITE.legalName} recolecta, usa y protege tus datos personales conforme a la Ley 1581 de 2012.`}
+  updated="8 de diciembre de 2026"
+  toc={toc}
+>
+  <p>
+    En cumplimiento de la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto Único
+    Reglamentario 1074 de 2015) y demás normas concordantes, <strong>{SITE.legalName}</strong> (en adelante,
+    “DevSer”) adopta la presente Política para el tratamiento de los datos personales que recolecta a través de
+    su sitio web <a href={SITE.url}>{SITE.url.replace('https://', '')}</a> y de sus demás canales de contacto.
+  </p>
+
+  <h2 id="responsable">1. Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Razón social:</strong> {SITE.legalName}</li>
+    <li><strong>NIT:</strong> {nit}</li>
+    <li><strong>Domicilio:</strong> {domicilio}, Colombia</li>
+    <li><strong>Correo electrónico:</strong> <a href={`mailto:${email}`}>{email}</a></li>
+    <li><strong>Teléfono / WhatsApp:</strong> {SITE.contact.whatsappDisplay}</li>
+    <li><strong>Sitio web:</strong> <a href={SITE.url}>{SITE.url}</a></li>
+  </ul>
+
+  <h2 id="marco">2. Marco legal y definiciones</h2>
+  <p>Para efectos de esta Política se aplican las definiciones del artículo 3 de la Ley 1581 de 2012, entre ellas:</p>
+  <ul>
+    <li><strong>Titular:</strong> persona natural cuyos datos personales son objeto de tratamiento.</li>
+    <li><strong>Dato personal:</strong> cualquier información vinculada o que pueda asociarse a una o varias personas naturales determinadas o determinables.</li>
+    <li><strong>Tratamiento:</strong> cualquier operación sobre datos personales, como la recolección, almacenamiento, uso, circulación o supresión.</li>
+    <li><strong>Responsable del tratamiento:</strong> quien decide sobre la base de datos y/o el tratamiento de los datos.</li>
+    <li><strong>Encargado del tratamiento:</strong> quien realiza el tratamiento por cuenta del Responsable.</li>
+    <li><strong>Autorización:</strong> consentimiento previo, expreso e informado del Titular para llevar a cabo el tratamiento.</li>
+  </ul>
+  <p>
+    DevSer aplica los principios de legalidad, finalidad, libertad, veracidad o calidad, transparencia, acceso y
+    circulación restringida, seguridad y confidencialidad establecidos en el artículo 4 de la Ley 1581 de 2012.
+  </p>
+
+  <h2 id="datos">3. Datos que recolectamos</h2>
+  <p>Según el canal que utilices, podemos recolectar:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Canal</th><th scope="col">Datos</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lista de espera de productos</td>
+          <td>Tipo de persona; nombres y apellidos (persona natural) o razón social (persona jurídica); correo electrónico; producto de interés; fecha de la autorización.</td>
+        </tr>
+        <tr>
+          <td>Formulario de contacto, correo o WhatsApp</td>
+          <td>Nombre, empresa (opcional), correo electrónico, teléfono (opcional), servicio de interés y el contenido de tu mensaje.</td>
+        </tr>
+        <tr>
+          <td>Navegación en el sitio</td>
+          <td>Datos técnicos agregados y anónimos de visitas (ver numeral 11).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Los datos de personas jurídicas no son datos personales; sin embargo, los datos de sus representantes o contactos sí lo son y se tratan conforme a esta Política.</p>
+
+  <h2 id="finalidades">4. Finalidades del tratamiento</h2>
+  <p>Tus datos serán tratados para las siguientes finalidades:</p>
+  <ol>
+    <li>Atender tus solicitudes, preguntas y requerimientos de cotización.</li>
+    <li>Informarte sobre el lanzamiento, disponibilidad, novedades y pruebas de los productos de la lista de espera en los que manifestaste interés.</li>
+    <li>Enviarte comunicaciones comerciales e informativas sobre los servicios y productos de DevSer, cuando lo hayas autorizado.</li>
+    <li>Gestionar la relación precontractual y contractual cuando contrates nuestros servicios.</li>
+    <li>Elaborar estadísticas internas y mejorar nuestro sitio, productos y servicios.</li>
+    <li>Cumplir obligaciones legales y atender requerimientos de autoridades competentes.</li>
+  </ol>
+  <p>Puedes solicitar en cualquier momento que dejemos de enviarte comunicaciones, sin que ello afecte las demás finalidades.</p>
+
+  <h2 id="autorizacion">5. Autorización</h2>
+  <p>
+    DevSer solicitará tu autorización previa, expresa e informada antes de tratar tus datos, mediante la casilla de
+    aceptación de los formularios del sitio web o por cualquier otro medio que permita su consulta posterior. Al
+    marcarla, declaras haber leído esta Política y aceptas el tratamiento de tus datos para las finalidades descritas.
+    DevSer conservará prueba de la autorización (incluida su fecha).
+  </p>
+
+  <h2 id="sensibles">6. Datos sensibles y de menores de edad</h2>
+  <p>
+    DevSer <strong>no solicita datos sensibles</strong> (por ejemplo, de salud, origen racial, orientación política o
+    religiosa, o biométricos). Te pedimos no incluirlos en tus mensajes. Si por alguna razón se requiriera
+    tratarlos, se te informará previamente que no estás obligado a autorizar su tratamiento.
+  </p>
+  <p>
+    Nuestros canales están dirigidos a mayores de edad. No recolectamos de forma intencional datos de niños, niñas
+    o adolescentes; de hacerlo, se respetará su interés superior y sus derechos fundamentales, conforme al artículo 7
+    de la Ley 1581 de 2012.
+  </p>
+
+  <h2 id="derechos">7. Derechos de los titulares</h2>
+  <p>Como Titular tienes derecho a:</p>
+  <ol>
+    <li>Conocer, actualizar y rectificar tus datos personales.</li>
+    <li>Solicitar prueba de la autorización otorgada.</li>
+    <li>Ser informado, previa solicitud, sobre el uso que se ha dado a tus datos.</li>
+    <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley, una vez agotado el trámite de consulta o reclamo ante DevSer.</li>
+    <li>Revocar la autorización y/o solicitar la supresión de tus datos cuando no se respeten los principios, derechos y garantías legales, y siempre que no exista un deber legal o contractual de conservarlos.</li>
+    <li>Acceder en forma gratuita a tus datos personales objeto de tratamiento.</li>
+  </ol>
+
+  <h2 id="procedimiento">8. Procedimiento para consultas y reclamos</h2>
+  <p>
+    El área responsable de atender peticiones, consultas y reclamos es la <strong>Administración de DevSer</strong>, a
+    través del correo <a href={`mailto:${email}`}>{email}</a>. La solicitud debe incluir: nombre completo del Titular,
+    documento de identidad, descripción de los hechos y de lo que solicita, dirección o correo de respuesta y, si actúa
+    un tercero, el documento que acredite la representación.
+  </p>
+  <h3>Consultas</h3>
+  <p>
+    Serán atendidas en un término máximo de <strong>diez (10) días hábiles</strong> contados a partir de su recibo.
+    Si no fuere posible atenderlas en ese término, se informarán los motivos y la fecha de respuesta, que no podrá
+    superar cinco (5) días hábiles adicionales.
+  </p>
+  <h3>Reclamos</h3>
+  <p>
+    Los reclamos para corregir, actualizar o suprimir datos, o por presunto incumplimiento, se atenderán en un término
+    máximo de <strong>quince (15) días hábiles</strong> contados a partir del día siguiente a su recibo, prorrogables
+    hasta por ocho (8) días hábiles más, informando al interesado los motivos. Si el reclamo está incompleto, se
+    requerirá al interesado dentro de los cinco (5) días siguientes para que subsane las fallas; si transcurridos dos
+    (2) meses no presenta la información requerida, se entenderá que ha desistido del reclamo.
+  </p>
+
+  <h2 id="transferencia">9. Encargados y transferencias</h2>
+  <p>
+    DevSer no vende ni cede tus datos personales. Para operar el sitio y sus servicios puede apoyarse en proveedores
+    tecnológicos que actúan como Encargados (por ejemplo, servicios de alojamiento en la nube, correo electrónico y
+    entrega de contenido), algunos de los cuales pueden almacenar información fuera de Colombia. En esos casos, DevSer
+    exige que los datos se traten únicamente para las finalidades autorizadas y con medidas de seguridad adecuadas,
+    conforme a los artículos 25 y 26 de la Ley 1581 de 2012 y a la normativa sobre transmisión internacional de datos.
+  </p>
+
+  <h2 id="seguridad">10. Seguridad de la información</h2>
+  <p>
+    DevSer adopta medidas técnicas, humanas y administrativas razonables para proteger tus datos contra adulteración,
+    pérdida, consulta, uso o acceso no autorizado o fraudulento, entre ellas el cifrado de las comunicaciones (HTTPS),
+    el control de acceso a la información y la limitación del acceso solo al personal que lo requiere.
+  </p>
+
+  <h2 id="cookies">11. Cookies y analítica</h2>
+  <p>
+    Este sitio no utiliza cookies publicitarias ni de seguimiento. Para conocer el número de visitas usamos una
+    herramienta de analítica respetuosa de la privacidad que no emplea cookies ni identifica a los visitantes de
+    forma individual, y que produce únicamente estadísticas agregadas.
+  </p>
+
+  <h2 id="vigencia">12. Vigencia</h2>
+  <p>
+    Esta Política rige a partir del <strong>8 de diciembre de 2026</strong>. Los datos personales se conservarán
+    durante el tiempo necesario para cumplir las finalidades descritas y mientras no se solicite su supresión, sin
+    perjuicio de los plazos de conservación exigidos por la ley. Cualquier cambio sustancial a esta Política será
+    comunicado oportunamente a través de este sitio web.
+  </p>
+</LegalLayout>

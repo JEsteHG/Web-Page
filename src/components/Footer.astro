@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import { SITE, whatsappUrl } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <Logo />
+        <p class="footer__about">{SITE.tagline}. Desarrollo de software a la medida.</p>
+      </div>
+      <nav aria-label="Secciones del sitio">
+        <h2 class="footer__title">Sitio</h2>
+        <ul class="footer__list">
+          <li><a href="/#servicios">Servicios</a></li>
+          <li><a href="/#nosotros">Nosotros</a></li>
+          <li><a href="/#productos">Productos</a></li>
+          <li><a href="/#proceso">Cómo trabajamos</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2 class="footer__title">Legal</h2>
+        <ul class="footer__list">
+          <li><a href="/terminos">Términos y Condiciones</a></li>
+          <li><a href="/politica-datos">Política de Tratamiento de Datos</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Contacto</h2>
+        <ul class="footer__list">
+          <li><a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a></li>
+          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="/#contacto">Formulario de contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal-name">
+        {SITE.legalName}{SITE.nit && ` · NIT ${SITE.nit}`}{SITE.city && ` · ${SITE.city}`}
+      </p>
+      <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

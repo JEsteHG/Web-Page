@@ -1,0 +1,40 @@
+---
+const diferenciadores = [
+  { title: 'Hecho a tu medida', text: 'Nada de plantillas genéricas: cada solución parte de tus procesos y objetivos.' },
+  { title: 'Comunicación sin tecnicismos', text: 'Te explicamos cada decisión en lenguaje claro y te mostramos avances reales con frecuencia.' },
+  { title: 'Calidad y seguridad desde el inicio', text: 'Buenas prácticas de arquitectura, pruebas y protección de datos en todo lo que construimos.' },
+  { title: 'Acompañamiento continuo', text: 'No desaparecemos tras la entrega: soporte, mejoras y evolución de tu producto.' },
+];
+---
+
+<section class="section" id="nosotros" aria-labelledby="nosotros-title">
+  <div class="container about">
+    <div class="about__text reveal">
+      <p class="eyebrow">sobre nosotros</p>
+      <h2 class="section__title" id="nosotros-title">Software con propósito, hecho en Colombia</h2>
+      <p style="margin-top:var(--sp-5)">
+        <strong>DevSer</strong> es una empresa colombiana de desarrollo de software. Nacimos para ayudar a
+        emprendedores y empresas a transformar sus ideas en herramientas digitales que realmente funcionan.
+      </p>
+      <p>
+        Creemos que la tecnología debe ser <strong>clara, útil y cercana</strong>. Por eso trabajamos contigo
+        en cada etapa: entendemos tu negocio, proponemos la mejor solución y la construimos con estándares
+        profesionales de calidad y seguridad.
+      </p>
+    </div>
+
+    <ol class="features reveal" role="list" style="--reveal-delay:120ms">
+      {
+        diferenciadores.map((d, i) => (
+          <li class="feature">
+            <span class="feature__num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="feature__title">{d.title}</h3>
+              <p class="feature__text">{d.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

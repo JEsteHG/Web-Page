@@ -1,0 +1,50 @@
+---
+import ListaEspera from './ListaEspera.astro';
+import { SITE } from '../config/site';
+
+// TODO: ajustar descripciones y nombres definitivos de los productos
+const productos = [
+  {
+    id: 'onemessage',
+    name: 'OneMessage',
+    text: 'Centraliza y automatiza la comunicación con tus clientes desde un solo lugar.',
+    features: ['Mensajes y conversaciones centralizados', 'Respuestas y envíos automatizados', 'Métricas para tomar mejores decisiones'],
+  },
+  {
+    id: 'onefolio',
+    name: 'OneFolio',
+    text: 'Todo lo que necesitas para trabajar con tus documentos PDF, de forma rápida y sencilla.',
+    features: ['Unir, dividir y organizar páginas', 'Convertir desde y hacia otros formatos', 'Pensada para uso personal y empresarial'],
+  },
+];
+---
+
+<section class="section" id="productos" aria-labelledby="productos-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">productos</p>
+      <h2 class="section__title" id="productos-title">Lo que estamos construyendo</h2>
+      <p class="section__lead">
+        {SITE.mostrarListaEspera
+          ? 'Además de proyectos a la medida, desarrollamos productos propios. Únete a la lista de espera y sé de los primeros en probarlos.'
+          : 'Además de proyectos a la medida, desarrollamos productos propios que muy pronto estarán disponibles.'}
+      </p>
+    </header>
+
+    <div class:list={['products', { 'products--solo': !SITE.mostrarListaEspera }]}>
+      {
+        productos.map((p, i) => (
+          <article class="product reveal" aria-labelledby={`p-${p.id}`} style={`--reveal-delay:${i * 80}ms`}>
+            <span class="product__status">Próximamente</span>
+            <h3 class="product__name" id={`p-${p.id}`}>{p.name}</h3>
+            <p class="product__text">{p.text}</p>
+            <ul class="product__list">
+              {p.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+      {SITE.mostrarListaEspera && <ListaEspera productos={productos.map(({ id, name }) => ({ id, name }))} />}
+    </div>
+  </div>
+</section>

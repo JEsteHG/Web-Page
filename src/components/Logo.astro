@@ -1,0 +1,21 @@
+---
+/**
+ * Logo oficial de DevSer: símbolo + logotipo «DevSer» (trazados en src/config/brand.mjs).
+ * Usa currentColor, así que toma el color del texto donde se coloque.
+ */
+import { MARK, WORDMARK } from '../config/brand.mjs';
+
+interface Props {
+  label?: string;
+}
+const { label = 'DevSer, ir al inicio' } = Astro.props;
+---
+
+<a class="brand" href="/" aria-label={label}>
+  <svg class="brand__mark" viewBox={MARK.viewBox} aria-hidden="true" focusable="false">
+    <path fill="currentColor" fill-rule="evenodd" d={MARK.d}></path>
+  </svg>
+  <svg class="brand__word" viewBox={WORDMARK.viewBox} aria-hidden="true" focusable="false">
+    <path fill="currentColor" fill-rule="evenodd" d={WORDMARK.d}></path>
+  </svg>
+</a>
