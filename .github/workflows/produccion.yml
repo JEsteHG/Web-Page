@@ -1,0 +1,89 @@
+# Compila el sitio y lo publica en Azure Static Web Apps cuando hay cambios en main.
+# Entra a Azure con OIDC (sin secretos guardados en GitHub) y lee el token de despliegue solo durante el job.
+# Variables del entorno "produccion" en GitHub: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_RG, AZURE_SWA.
+name: Produccion
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: produccion
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Comprobar configuración de Static Web Apps
+        run: test -f dist/staticwebapp.config.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: dist
+          retention-days: 7
+
+  desplegar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment: produccion
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: dist
+
+      - name: Entrar a Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Leer token de despliegue
+        id: token
+        run: |
+          token=$(az staticwebapp secrets list -n "${{ vars.AZURE_SWA }}" -g "${{ vars.AZURE_RG }}" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "valor=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar en Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.valor }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Verificar que el sitio responde
+        run: |
+          host=$(az staticwebapp show -n "${{ vars.AZURE_SWA }}" -g "${{ vars.AZURE_RG }}" --query defaultHostname -o tsv)
+          for i in $(seq 1 20); do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" "https://$host/")
+            echo "Intento $i: $codigo"
+            [ "$codigo" = "200" ] && exit 0
+            sleep 15
+          done
+          exit 1
